@@ -217,6 +217,124 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   nav,.hero-cta,.ck-toolbar .ck-actions,.btn{display:none}
   body{background:#fff;color:#000}
 }
+/* ---------- UI SCREENS（產品介面預覽）---------- */
+.screen-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.screen-tab{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:13.5px;font-weight:600;cursor:pointer;transition:.15s;white-space:nowrap}
+.screen-tab:hover{color:#fff;border-color:var(--brand)}
+.screen-tab.on{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(108,140,255,.35)}
+.screen-tab .ti{font-size:15px}
+.screen-cap{font-size:13px;color:var(--faint);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.frame{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 80px rgba(0,0,0,.55);background:#0b1020}
+.frame-bar{display:flex;align-items:center;gap:14px;padding:11px 15px;background:#1b2236;border-bottom:1px solid rgba(255,255,255,.06)}
+.lights{display:flex;gap:7px}.lights i{width:12px;height:12px;border-radius:50%}
+.lights .r{background:#ff5f57}.lights .y{background:#febc2e}.lights .g{background:#28c840}
+.url{flex:1;max-width:440px;margin:0 auto;background:#0e1322;border-radius:8px;padding:6px 14px;font-size:12px;color:#8b93b0;font-family:ui-monospace,monospace;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-scroll{overflow-x:auto;background:#eef1f7}
+.app{display:flex;height:600px;min-width:820px;background:#eef1f7;color:#222b45;font-size:14px;line-height:1.5}
+.app .side{width:198px;flex:none;background:#141b30;color:#9aa3c4;padding:12px 10px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.app .side .brand{display:flex;align-items:center;gap:9px;font-weight:800;color:#fff;font-size:14.5px;padding:8px 10px 12px}
+.app .side .brand .bd{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#6c8cff,#36d6c3);box-shadow:0 0 12px #6c8cff;flex:none}
+.app .side .sgrp{font-size:10px;letter-spacing:.12em;color:#616b8e;padding:13px 10px 5px;text-transform:uppercase}
+.app .nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13px}
+.app .nav .ic{width:17px;text-align:center}
+.app .nav.on{background:rgba(108,140,255,.20);color:#fff}
+.app .main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.app .top{display:flex;align-items:center;gap:14px;padding:12px 20px;background:#fff;border-bottom:1px solid #e6eaf2;flex:none}
+.app .top h4{font-size:15.5px;font-weight:800;margin:0}
+.app .top .sub{font-size:12px;color:#8a92ab;margin-top:2px}
+.app .top .who{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:13px;color:#49506c}
+.app .top .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#6c8cff,#8a6cff);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.app .body{padding:18px;overflow:auto;flex:1}
+.app .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:16px}
+.app .kpi{background:#fff;border:1px solid #e6eaf2;border-radius:12px;padding:14px}
+.app .kpi .l{font-size:12px;color:#8a92ab}
+.app .kpi .v{font-size:22px;font-weight:800;margin-top:5px}
+.app .kpi .d{font-size:11.5px;margin-top:4px}
+.app .up{color:#15a06b}.app .down{color:#df5168}.app .warn{color:#e08a2b}
+.app .grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-bottom:14px}
+.app .panel{background:#fff;border:1px solid #e6eaf2;border-radius:12px;padding:15px}
+.app .panel+.panel{margin-top:14px}
+.app .panel h5{font-size:13.5px;font-weight:800;margin:0 0 13px;display:flex;align-items:center;gap:8px}
+.app .panel h5 .pill{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef1ff;color:#5b78ff;margin-left:auto}
+.app .todo{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f0f2f7;font-size:13px}
+.app .todo:last-child{border-bottom:0}
+.app .todo .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.app .todo .n{margin-left:auto;font-size:12px;color:#8a92ab;font-weight:600}
+.app .alert{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f0f2f7}
+.app .alert:last-child{border-bottom:0}
+.app .alert .av{width:30px;height:30px;border-radius:50%;background:#e9edf6;display:grid;place-items:center;font-size:12px;font-weight:700;color:#56607f;flex:none}
+.app .alert .info{flex:1;min-width:0}
+.app .alert .nm{font-size:13px;font-weight:600}
+.app .alert .rs{font-size:11.5px;color:#8a92ab}
+.app .badge{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;flex:none}
+.app .b-hi{background:#fdecec;color:#d5485f}.app .b-mid{background:#fff3e0;color:#d98421}.app .b-ok{background:#e7f7ee;color:#1c9d63}.app .b-gray{background:#eef0f5;color:#717a96}
+.app .chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#f1f3f9;color:#56607f;margin:0 6px 6px 0}
+.app .chip.weak{background:#fdecec;color:#d5485f}
+.app .exam{background:#fbfbf5;border:1px solid #e3e3d6;border-radius:10px;padding:15px;font-size:12.5px;color:#33352e}
+.app .exam .eh{text-align:center;border-bottom:1px dashed #c9c9b6;padding-bottom:9px;margin-bottom:10px}
+.app .exam .eh .t{font-weight:800;font-size:13.5px}
+.app .exam .eh .m{font-size:11px;color:#8a8a72;margin-top:3px}
+.app .eq{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #efefe4}
+.app .eq:last-child{border-bottom:0}
+.app .eq .qn{font-weight:700;flex:none}.app .eq .qa{flex:1}
+.app .eq .hand{font-family:"Bradley Hand","Comic Sans MS",cursive;color:#1c4fb0;font-weight:600}
+.app .mk{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px}
+.app .mk.ok{color:#1c9d63;border:2px solid #1c9d63}
+.app .mk.no{color:#d5485f;border:2px solid #d5485f}
+.app .mk.half{color:#d98421;border:2px solid #d98421;font-size:11px}
+.app .score-big{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.app .score-big b{font-size:34px;font-weight:900;color:#1f2740;line-height:1}
+.app .score-big span{font-size:13px;color:#8a92ab}
+.app .qres{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #f0f2f7;font-size:12.5px}
+.app .qres:last-child{border-bottom:0}
+.app .qres .q{font-weight:700;width:26px;flex:none}
+.app .qres .kp{margin-left:auto;font-size:11.5px;color:#8a92ab}
+.app .qres .pt{font-weight:800;width:40px;text-align:right;flex:none}
+.app .abtn{display:inline-block;padding:9px 16px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;border:0}
+.app .abtn.pri{background:linear-gradient(135deg,#6c8cff,#8a6cff);color:#fff}
+.app .abtn.gh{background:#eef0f5;color:#49506c}
+.app .bar-row{margin-bottom:13px}
+.app .bar-row:last-child{margin-bottom:0}
+.app .bar-top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px}
+.app .bar-top .pct{font-weight:800}
+.app .bar-tr{height:9px;border-radius:99px;background:#eef0f5;overflow:hidden}
+.app .bar-fl{height:100%;border-radius:99px}
+.app .tt{width:100%;border-collapse:separate;border-spacing:6px}
+.app .tt th{font-size:12px;color:#8a92ab;font-weight:700;padding:3px}
+.app .tt td{vertical-align:top}
+.app .tt .time{font-size:11px;color:#9aa1b5;text-align:right;width:44px;padding-top:7px;white-space:nowrap}
+.app .cls{border-radius:9px;padding:7px 9px;font-size:11.5px;font-weight:700;color:#fff;line-height:1.35;margin-bottom:6px}
+.app .cls .tch{font-size:10.5px;opacity:.9;font-weight:500;display:block;margin-top:1px}
+.app .rsum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.app .rsum .rc{background:#fff;border:1px solid #e6eaf2;border-radius:10px;padding:8px 16px;font-size:12px;color:#8a92ab;text-align:center}
+.app .rsum .rc b{font-size:18px;display:block;color:#1f2740}
+.app .roster{background:#fff;border:1px solid #e6eaf2;border-radius:12px;overflow:hidden}
+.app .rrow{display:flex;align-items:center;gap:12px;padding:11px 15px;border-bottom:1px solid #f0f2f7}
+.app .rrow:last-child{border-bottom:0}
+.app .rrow .av{width:32px;height:32px;border-radius:50%;background:#e9edf6;display:grid;place-items:center;font-size:12px;font-weight:700;color:#56607f;flex:none}
+.app .rrow .nm{font-weight:600;font-size:13.5px}
+.app .rrow .tm{margin-left:auto;font-size:12px;color:#9aa1b5}
+.app .tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e6eaf2;border-radius:12px;overflow:hidden;font-size:13px}
+.app .tbl th{text-align:left;font-size:11.5px;color:#8a92ab;font-weight:700;padding:11px 14px;background:#f7f8fc;border-bottom:1px solid #e6eaf2}
+.app .tbl td{padding:11px 14px;border-bottom:1px solid #f0f2f7}
+.app .tbl tr:last-child td{border-bottom:0}
+.app .body.line-bg{display:flex;align-items:flex-start;justify-content:center;gap:26px;background:#dfe7ef;flex-wrap:wrap;padding-top:22px}
+.phone{width:296px;flex:none;background:#5f7c9d;border-radius:34px;padding:10px;box-shadow:0 22px 50px rgba(0,0,0,.3)}
+.phone .scr{background:#8cabcf;border-radius:25px;overflow:hidden;height:548px;display:flex;flex-direction:column}
+.phone .lh{background:#06c755;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.phone .lh .la{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.phone .lbody{flex:1;background:#8cabcf;padding:13px 11px;overflow:auto;display:flex;flex-direction:column;gap:9px}
+.phone .lbubble{background:#fff;border-radius:4px 14px 14px 14px;max-width:90%;box-shadow:0 1px 2px rgba(0,0,0,.12);overflow:hidden}
+.phone .rep .rh{background:linear-gradient(135deg,#6c8cff,#8a6cff);color:#fff;padding:11px 13px}
+.phone .rep .rh .tt{font-size:13.5px;font-weight:800}
+.phone .rep .rh .ss{font-size:10.5px;opacity:.9;margin-top:1px}
+.phone .rep .rb{padding:11px 13px;font-size:12px;color:#333}
+.phone .line-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #f1f1f1}
+.phone .btn-l{margin-top:10px;text-align:center;background:#f2f5ff;color:#5b78ff;font-weight:700;padding:9px;border-radius:8px;font-size:12px}
+.phone .ltext{background:#fff;border-radius:4px 14px 14px 14px;padding:9px 12px;font-size:12px;max-width:82%;box-shadow:0 1px 2px rgba(0,0,0,.12);line-height:1.55}
+.phone .ltime{font-size:9px;color:#4b5e74;align-self:flex-end}
+@media(max-width:560px){.app{height:540px}}
+
 /* ---------- PASSWORD GATE ---------- */
 #gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;
   background:radial-gradient(circle at 30% 20%,rgba(108,140,255,.18),transparent 55%),radial-gradient(circle at 80% 80%,rgba(54,214,195,.14),transparent 55%),#0c0f22}
@@ -252,6 +370,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <a class="logo" href="#top"><span class="dot"></span><b>tutor.bot</b></a>
     <div class="navlinks">
       <a href="#why">為什麼</a>
+      <a href="#screens">介面預覽</a>
       <a href="#map">系統地圖</a>
       <a href="#ai">AI 能力</a>
       <a href="#phases">導入時程</a>
@@ -272,6 +391,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#check">▸ 打開功能確認清單</a>
+      <a class="btn btn-ghost" href="#screens">看實際操作畫面</a>
       <a class="btn btn-ghost" href="#map">瀏覽完整系統地圖</a>
     </div>
     <div class="hero-stats">
@@ -341,6 +461,239 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="feenote">⚠️ 兩種「收費」不要混淆：<b>平台訂閱費</b>＝補習班付給我們；<b>學費收費</b>＝家長付給補習班。系統同時管理這兩件事，但帳務完全分離。</div>
   </div>
 </section>
+
+<!-- UI SCREENS -->
+<section class="sec" id="screens">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">介面預覽</span>
+      <h2>功能不只是文字，先看實際畫面</h2>
+      <p>下面是各核心模組的介面示意。點上方頁籤切換畫面，讓「功能清單」與「實際操作畫面」對得起來，減少對功能模組的理解落差。畫面中的學生、成績、金額皆為範例資料。</p>
+    </div>
+    <div class="screen-tabs" id="screen-tabs"></div>
+    <div class="screen-cap">💡&nbsp;<span>示意畫面（mockup），用途是讓你和補習班對齊「這個功能長什麼樣」；實際 UI 上線後會再優化細節。</span></div>
+    <div class="frame">
+      <div class="frame-bar">
+        <div class="lights"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+        <div class="url" id="app-url">app.tutor.bot/dashboard</div>
+      </div>
+      <div class="app-scroll"><div class="app">
+        <div class="side" id="app-side"></div>
+        <div class="main">
+          <div class="top">
+            <div><h4 id="app-title"></h4><div class="sub" id="app-sub"></div></div>
+            <div class="who"><span>王主任</span><span class="av">王</span></div>
+          </div>
+          <div class="body" id="app-body"></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ============ 介面預覽（產品 mockup）============ */
+const SCR_NAV=[
+ {k:"overview",i:"🏠",t:"總覽儀表板"},
+ {k:"academic",i:"🗓️",t:"教務排課"},
+ {k:"attend",i:"✅",t:"出勤點名"},
+ {k:"grade",i:"📊",t:"成績學習"},
+ {k:"fee",i:"💳",t:"財務收費"},
+ {k:"crm",i:"📣",t:"招生 CRM"},
+ {k:"comm",i:"💬",t:"親師溝通"},
+ {k:"report",i:"📈",t:"報表 BI"},
+];
+function bar(name,pct,color){return `<div class="bar-row"><div class="bar-top"><span>${name}</span><span class="pct" style="color:${color}">${pct}%</span></div><div class="bar-tr"><div class="bar-fl" style="width:${pct}%;background:${color}"></div></div></div>`;}
+
+const SCREENS=[
+{key:"dash",icon:"🏠",label:"主管儀表板",nav:"overview",url:"dashboard",title:"總覽儀表板",sub:"明日之星文理補習班 · 今日 2026/06/27（六）",body:`
+  <div class="kpis">
+    <div class="kpi"><div class="l">在籍學生</div><div class="v">248</div><div class="d up">▲ 本月 +6</div></div>
+    <div class="kpi"><div class="l">本月營收</div><div class="v">58.6<span style="font-size:13px">萬</span></div><div class="d up">▲ 8.2%</div></div>
+    <div class="kpi"><div class="l">本月出勤率</div><div class="v">94.2%</div><div class="d up">▲ 1.1%</div></div>
+    <div class="kpi"><div class="l">待催繳</div><div class="v warn">12 筆</div><div class="d warn">NT$ 84,000</div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h5>營收趨勢（近 6 月）<span class="pill">單位：萬</span></h5>
+      <svg viewBox="0 0 320 130" width="100%" height="150" preserveAspectRatio="none">
+        <line x1="10" y1="110" x2="312" y2="110" stroke="#e6eaf2"/>
+        <polygon fill="rgba(108,140,255,.12)" points="10,95 70,72 130,61 190,69 250,46 310,35 310,110 10,110"/>
+        <polyline fill="none" stroke="#6c8cff" stroke-width="2.5" points="10,95 70,72 130,61 190,69 250,46 310,35"/>
+        <g fill="#6c8cff">${[[10,95],[70,72],[130,61],[190,69],[250,46],[310,35]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5"/>`).join("")}</g>
+        <g fill="#9aa1b5" font-size="10">${["1月","2月","3月","4月","5月","6月"].map((m,i)=>`<text x="${10+i*60}" y="125" text-anchor="middle">${m}</text>`).join("")}</g>
+      </svg>
+    </div>
+    <div class="panel"><h5>⚠️ 流失預警<span class="pill">AI 每日</span></h5>
+      <div class="alert"><div class="av">王</div><div class="info"><div class="nm">王小明 · 八年級</div><div class="rs">出勤連續↓ · 段考退步 12 分</div></div><span class="badge b-hi">高風險</span></div>
+      <div class="alert"><div class="av">李</div><div class="info"><div class="nm">李佳穎 · 七年級</div><div class="rs">學費逾期 14 天未繳</div></div><span class="badge b-mid">中風險</span></div>
+      <div class="alert"><div class="av">陳</div><div class="info"><div class="nm">陳冠宇 · 九年級</div><div class="rs">LINE 互動↓ · 近一月未回訊</div></div><span class="badge b-mid">中風險</span></div>
+    </div>
+  </div>
+  <div class="panel"><h5>今日待辦<span class="pill">AI 生成</span></h5>
+    <div class="todo"><span class="dot" style="background:#df5168"></span>段考數學成績待老師覆核<span class="n">12 份</span></div>
+    <div class="todo"><span class="dot" style="background:#e08a2b"></span>繳費單今日到期，需提醒家長<span class="n">5 筆</span></div>
+    <div class="todo"><span class="dot" style="background:#6c8cff"></span>缺課學生待安排補課<span class="n">3 位</span></div>
+    <div class="todo"><span class="dot" style="background:#15a06b"></span>本週壽星，可發送生日關懷<span class="n">2 位</span></div>
+  </div>`},
+
+{key:"exam",icon:"📸",label:"AI 考卷評分",nav:"grade",url:"grades/ai-scan",title:"AI 考卷辨識評分",sub:"段考數學 · 八年級 · 共 32 份，已辨識 28 份",body:`
+  <div class="hil" style="background:#fffaf0;border:1px solid #f3e2bf;border-radius:9px;padding:10px 13px;font-size:12px;color:#8a6d2e;margin-bottom:14px">⚠️ AI 已完成辨識，<b style="color:#8a6d2e">待老師覆核後</b>才會寫入成績並產生家長回饋（human-in-the-loop，避免 AI 誤判直接外送）。</div>
+  <div class="grid2" style="grid-template-columns:1fr 1fr">
+    <div class="panel"><h5>考卷影像<span class="pill">拍照上傳</span></h5>
+      <div class="exam">
+        <div class="eh"><div class="t">113 學年度 第一次段考　數學</div><div class="m">八年級 · 姓名：王小明 · 座號 12</div></div>
+        <div class="eq"><span class="qn">1.</span><span class="qa">3x + 5 = 20，求 x = <span class="hand">5</span></span><span class="mk ok">✓</span></div>
+        <div class="eq"><span class="qn">2.</span><span class="qa">x² − 5x + 6 = 0，x = <span class="hand">2, 4</span></span><span class="mk no">✗</span></div>
+        <div class="eq"><span class="qn">3.</span><span class="qa">因式分解 x² − 9 = <span class="hand">(x+3)(x−3)</span></span><span class="mk ok">✓</span></div>
+        <div class="eq"><span class="qn">4.</span><span class="qa">f(x)=2x+1，求 f(2) = <span class="hand">5</span></span><span class="mk ok">✓</span></div>
+        <div class="eq"><span class="qn">5.</span><span class="qa">解 2x² − 8 = 0，x = <span class="hand">2</span>（漏負解）</span><span class="mk half">½</span></div>
+      </div>
+    </div>
+    <div class="panel"><h5>AI 評分結果<span class="pill">信心度 96%</span></h5>
+      <div class="score-big"><b>78</b><span>/ 100 分　（班排 9 / 24）</span></div>
+      <div class="qres"><span class="q">Q1</span>一元一次方程式<span class="kp">✓ 正確</span><span class="pt up">5/5</span></div>
+      <div class="qres"><span class="q">Q2</span>一元二次方程式<span class="kp">✗ 計算錯誤</span><span class="pt down">0/5</span></div>
+      <div class="qres"><span class="q">Q3</span>因式分解<span class="kp">✓ 正確</span><span class="pt up">5/5</span></div>
+      <div class="qres"><span class="q">Q4</span>函數求值<span class="kp">✓ 正確</span><span class="pt up">5/5</span></div>
+      <div class="qres"><span class="q">Q5</span>一元二次方程式<span class="kp">△ 漏解</span><span class="pt warn">3/5</span></div>
+      <div style="margin-top:12px;font-size:12px;color:#56607f">偵測弱點知識點：</div>
+      <div style="margin-top:6px"><span class="chip weak">一元二次方程式</span><span class="chip weak">因式分解</span></div>
+      <div style="display:flex;gap:8px;margin-top:14px"><span class="abtn pri">覆核並入庫</span><span class="abtn gh">修改分數</span></div>
+    </div>
+  </div>`},
+
+{key:"learn",icon:"📊",label:"學習分析",nav:"grade",url:"students/analysis",title:"學生學習分析",sub:"王小明 · 八年級 · 知識點掌握度與學習歷程",body:`
+  <div class="grid2">
+    <div class="panel"><h5>知識點掌握度<span class="pill">BKT 模型</span></h5>
+      ${bar("一元二次方程式",45,"#df5168")}
+      ${bar("因式分解",52,"#e08a2b")}
+      ${bar("幾何證明",64,"#e08a2b")}
+      ${bar("函數圖形",78,"#15a06b")}
+      ${bar("整數運算",90,"#15a06b")}
+    </div>
+    <div class="panel"><h5>成績趨勢<span class="pill">近 4 次</span></h5>
+      <svg viewBox="0 0 300 120" width="100%" height="140" preserveAspectRatio="none">
+        <line x1="14" y1="100" x2="290" y2="100" stroke="#e6eaf2"/>
+        <polyline fill="none" stroke="#18b3a3" stroke-width="2.5" points="20,80 106,60 192,52 278,28"/>
+        <g fill="#18b3a3">${[[20,80],[106,60],[192,52],[278,28]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5"/>`).join("")}</g>
+        <g fill="#9aa1b5" font-size="10">${["小考","期中","小考","段考"].map((m,i)=>`<text x="${20+i*86}" y="115" text-anchor="middle">${m}</text>`).join("")}</g>
+      </svg>
+      <div style="font-size:12.5px;color:#15a06b;font-weight:600;margin-top:4px">▲ 穩定進步，較學期初 +13 分</div>
+    </div>
+  </div>
+  <div class="panel"><h5>錯題本 + 相似題推薦<span class="pill">AI</span></h5>
+    <div class="todo"><span class="dot" style="background:#df5168"></span>x² − 5x + 6 = 0 解錯　<span style="color:#8a92ab;font-size:12px">知識點：一元二次方程式</span><span class="n">推薦 3 題</span></div>
+    <div class="todo"><span class="dot" style="background:#df5168"></span>2x² − 8 = 0 漏負解　<span style="color:#8a92ab;font-size:12px">知識點：一元二次方程式</span><span class="n">推薦 3 題</span></div>
+    <div class="todo"><span class="dot" style="background:#e08a2b"></span>因式分解 x² + 2x − 8　<span style="color:#8a92ab;font-size:12px">知識點：因式分解</span><span class="n">推薦 2 題</span></div>
+  </div>`},
+
+{key:"tt",icon:"🗓️",label:"排課課表",nav:"academic",url:"academic/schedule",title:"排課與課表",sub:"全校課表 · 老師/教室衝突自動檢查",body:`
+  <div class="panel"><h5>本週課表<span class="pill">2026/06 第 4 週</span></h5>
+    <table class="tt">
+      <tr><th></th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th></tr>
+      <tr>
+        <td class="time">17:00</td>
+        <td></td><td></td><td></td><td></td><td></td>
+        <td><div class="cls" style="background:#8a6cff">國三總複習<span class="tch">多師 · 301</span></div></td>
+      </tr>
+      <tr>
+        <td class="time">18:30</td>
+        <td><div class="cls" style="background:#6c8cff">國二數學A<span class="tch">王老師 · 201</span></div></td>
+        <td><div class="cls" style="background:#6c8cff">國一數學<span class="tch">王老師 · 201</span></div></td>
+        <td><div class="cls" style="background:#6c8cff">國二數學A<span class="tch">王老師 · 201</span></div></td>
+        <td><div class="cls" style="background:#e0883b">國二理化<span class="tch">陳老師 · 202</span></div></td>
+        <td><div class="cls" style="background:#18b3a3">國三英文<span class="tch">林老師 · 203</span></div></td>
+      </tr>
+      <tr>
+        <td class="time">20:00</td>
+        <td><div class="cls" style="background:#18b3a3">國三英文<span class="tch">林老師 · 203</span></div></td>
+        <td></td>
+        <td><div class="cls" style="background:#8a6cff">國三數學衝刺<span class="tch">王老師 · 201</span></div></td>
+        <td></td>
+        <td><div class="cls" style="background:#6c8cff">國二數學B<span class="tch">王老師 · 202</span></div></td>
+      </tr>
+    </table>
+  </div>`},
+
+{key:"att",icon:"✅",label:"出勤點名",nav:"attend",url:"attendance",title:"出勤點名",sub:"國二數學A班 · 週三 19:00–21:00 · 王老師",body:`
+  <div class="rsum">
+    <div class="rc"><b style="color:#15a06b">18</b>到班</div>
+    <div class="rc"><b style="color:#e08a2b">1</b>請假</div>
+    <div class="rc"><b style="color:#df5168">1</b>未到</div>
+    <div class="rc"><b>20</b>應到</div>
+    <div class="rc" style="margin-left:auto;color:#5b78ff;font-weight:600">📷 嗶卡 / QR 自動簽到</div>
+  </div>
+  <div class="roster">
+    <div class="rrow"><div class="av">王</div><div class="nm">王小明</div><span class="badge b-ok">到班</span><span class="tm">19:02 嗶卡</span></div>
+    <div class="rrow"><div class="av">李</div><div class="nm">李佳穎</div><span class="badge b-ok">到班</span><span class="tm">18:58 嗶卡</span></div>
+    <div class="rrow"><div class="av">陳</div><div class="nm">陳冠宇</div><span class="badge b-mid">請假</span><span class="tm">家長已通知 · 待補課</span></div>
+    <div class="rrow"><div class="av">林</div><div class="nm">林志豪</div><span class="badge b-hi">未到</span><span class="tm">已自動通知家長</span></div>
+    <div class="rrow"><div class="av">張</div><div class="nm">張雅婷</div><span class="badge b-ok">到班</span><span class="tm">19:00 QR</span></div>
+    <div class="rrow"><div class="av">黃</div><div class="nm">黃柏翰</div><span class="badge b-ok">到班</span><span class="tm">19:05 嗶卡</span></div>
+    <div class="rrow"><div class="av">吳</div><div class="nm">吳承恩</div><span class="badge b-ok">到班</span><span class="tm">18:55 嗶卡</span></div>
+  </div>`},
+
+{key:"fee",icon:"💳",label:"收費繳費",nav:"fee",url:"finance/billing",title:"收費與繳費對帳",sub:"2026 年 8 月 · 收費狀況一覽",body:`
+  <div class="kpis">
+    <div class="kpi"><div class="l">本月應收</div><div class="v">67.0<span style="font-size:13px">萬</span></div></div>
+    <div class="kpi"><div class="l">已收</div><div class="v up">58.6<span style="font-size:13px">萬</span></div><div class="d up">87.5%</div></div>
+    <div class="kpi"><div class="l">未收</div><div class="v warn">8.4<span style="font-size:13px">萬</span></div></div>
+    <div class="kpi"><div class="l">逾期</div><div class="v down">5 筆</div></div>
+  </div>
+  <table class="tbl">
+    <tr><th>學生</th><th>項目</th><th>金額</th><th>狀態</th><th>方式</th></tr>
+    <tr><td>王小明</td><td>八月學費</td><td>NT$ 6,800</td><td><span class="badge b-ok">已繳</span></td><td>綠界</td></tr>
+    <tr><td>李佳穎</td><td>八月學費 + 教材</td><td>NT$ 7,500</td><td><span class="badge b-hi">逾期 14 天</span></td><td>—</td></tr>
+    <tr><td>陳冠宇</td><td>八月學費</td><td>NT$ 6,800</td><td><span class="badge b-ok">已繳</span></td><td>現金</td></tr>
+    <tr><td>張雅婷</td><td>暑期衝刺班</td><td>NT$ 12,000</td><td><span class="badge b-gray">未繳</span></td><td>—</td></tr>
+    <tr><td>黃柏翰</td><td>八月學費</td><td>NT$ 6,800</td><td><span class="badge b-ok">已繳</span></td><td>超商</td></tr>
+    <tr><td>吳承恩</td><td>八月學費</td><td>NT$ 6,800</td><td><span class="badge b-ok">已繳</span></td><td>綠界</td></tr>
+  </table>`},
+
+{key:"line",icon:"💬",label:"LINE 家長週報",nav:"comm",url:"messages/line",title:"親師溝通 · LINE 家長回饋",sub:"學習週報 · 老師審核後一鍵發送",bodyClass:"line-bg",body:`
+  <div class="phone"><div class="scr">
+    <div class="lh"><div class="la">⭐</div><div>明日之星補習班<div style="font-size:10px;opacity:.85;font-weight:500">官方帳號</div></div></div>
+    <div class="lbody">
+      <div class="lbubble rep">
+        <div class="rh"><div class="tt">📊 王小明 本週學習週報</div><div class="ss">2026/06/22 – 06/27</div></div>
+        <div class="rb">
+          <div class="line-row"><span>數學段考</span><b>78 分　<span style="color:#15a06b">▲6</span></b></div>
+          <div class="line-row"><span>本週出勤</span><b>3 / 3 全勤</b></div>
+          <div class="line-row" style="border-bottom:0"><span>作業完成</span><b>5 / 5</b></div>
+          <div style="margin-top:9px;font-size:12px"><b>強項</b>：函數圖形、整數運算</div>
+          <div style="font-size:12px;color:#d5485f"><b>待加強</b>：一元二次方程式</div>
+          <div style="margin-top:8px;font-size:12px;color:#555">老師建議：本週已加強二次方程式的「漏解」問題，回家可練習推薦的 3 題類似題。</div>
+          <div class="btn-l">查看完整學習報告 ›</div>
+        </div>
+      </div>
+      <div class="ltext">王爸爸您好，小明這週數學有明顯進步 👍 下週三 19:00 正常上課，記得帶複習講義～</div>
+      <div class="ltime">已讀 19:30</div>
+    </div>
+  </div></div>
+  <div class="panel" style="max-width:240px;align-self:center"><h5>👩‍🏫 老師審核後發送</h5><div style="font-size:12.5px;color:#56607f;line-height:1.75">週報由系統依<b>成績／出勤／錯題</b>自動生成草稿，老師確認、可微調語氣後，再一鍵發送到家長 LINE。<br><br>家長收到的是「看得懂的學習狀況」，而不是冰冷的分數通知 —— 這就是補習班的專業感。</div></div>`},
+];
+
+(function(){
+  const side=document.getElementById("app-side");
+  side.innerHTML=`<div class="brand"><span class="bd"></span>明日之星補習班</div><div class="sgrp">主選單</div>`+
+    SCR_NAV.map(n=>`<div class="nav" data-nav="${n.k}"><span class="ic">${n.i}</span>${n.t}</div>`).join("");
+  const tabs=document.getElementById("screen-tabs");
+  tabs.innerHTML=SCREENS.map(s=>`<button class="screen-tab" data-k="${s.key}" onclick="showScreen('${s.key}')"><span class="ti">${s.icon}</span>${s.label}</button>`).join("");
+  window.showScreen=function(k){
+    const s=SCREENS.find(x=>x.key===k); if(!s)return;
+    document.getElementById("app-title").textContent=s.title;
+    document.getElementById("app-sub").textContent=s.sub;
+    document.getElementById("app-url").textContent="app.tutor.bot/"+s.url;
+    const body=document.getElementById("app-body");
+    body.className="body"+(s.bodyClass?(" "+s.bodyClass):"");
+    body.innerHTML=s.body;
+    tabs.querySelectorAll(".screen-tab").forEach(t=>t.classList.toggle("on",t.dataset.k===k));
+    side.querySelectorAll(".nav").forEach(n=>n.classList.toggle("on",n.dataset.nav===s.nav));
+    body.scrollTop=0;
+  };
+  showScreen("dash");
+})();
+</script>
 
 <!-- MODULE MAP -->
 <section class="sec" id="map">
