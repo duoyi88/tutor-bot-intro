@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>tutor.bot — 補教 / 安親 / 課輔 / 才藝　AI 營運系統全景</title>
+<meta name="description" content="會自動吃進學習資料的補教營運系統。完整系統地圖、AI 六層能力、導入時程與功能確認清單，用來和補習班討論需求是否被滿足。" />
+<style>
+:root{
+  --bg:#0f1226; --bg2:#151a35; --panel:#1b2142; --panel2:#222a52;
+  --ink:#0e1020; --line:#2b336a;
+  --text:#e9ecf8; --muted:#9aa3c7; --faint:#6f78a3;
+  --brand:#6c8cff; --brand2:#8a6cff; --accent:#36d6c3; --gold:#ffcf6b;
+  --pink:#ff8fb1; --green:#5fe0a6; --red:#ff7a8a;
+  --card-r:16px; --maxw:1180px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:linear-gradient(180deg,#0c0f22 0%,#0f1226 40%,#0d1024 100%);
+  color:var(--text); font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.7; -webkit-font-smoothing:antialiased; letter-spacing:.01em;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+h1,h2,h3,h4{line-height:1.25;margin:0}
+.sec{padding:84px 0;position:relative}
+.sec-head{max-width:760px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:.01em}
+.sec-head p{color:var(--muted);font-size:17px;margin-top:14px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;line-height:1.6;white-space:nowrap}
+.tag.ai{background:rgba(54,214,195,.14);color:var(--accent);border:1px solid rgba(54,214,195,.35)}
+.tag.an{background:rgba(255,143,177,.14);color:var(--pink);border:1px solid rgba(255,143,177,.35)}
+.tag.core{background:rgba(255,207,107,.14);color:var(--gold);border:1px solid rgba(255,207,107,.35)}
+
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(12,15,34,.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.02em}
+.logo .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));box-shadow:0 0 16px var(--brand)}
+.logo b{background:linear-gradient(90deg,#fff,#bcd0ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.navlinks{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.navlinks a{font-size:14px;color:var(--muted);padding:7px 12px;border-radius:9px;transition:.18s}
+.navlinks a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.navlinks a.cta{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:700}
+.navlinks a.cta:hover{filter:brightness(1.1)}
+
+/* ---------- HERO ---------- */
+.hero{padding:74px 0 60px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:680px;height:680px;background:radial-gradient(circle,rgba(108,140,255,.20),transparent 62%);filter:blur(20px);z-index:0}
+.hero::after{content:"";position:absolute;left:-10%;bottom:-30%;width:560px;height:560px;background:radial-gradient(circle,rgba(54,214,195,.14),transparent 62%);filter:blur(20px);z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,5.4vw,60px);font-weight:900;letter-spacing:.01em}
+.hero h1 .hl{background:linear-gradient(90deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:680px;margin:24px 0 8px}
+.oneliner{margin:30px 0 0;padding:18px 22px;border-left:3px solid var(--accent);background:rgba(54,214,195,.06);border-radius:0 12px 12px 0;font-size:17px}
+.oneliner b{color:#fff}
+.hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;border:0;transition:.18s}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 8px 28px rgba(108,140,255,.4)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.hero-stats{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap}
+.hero-stats .s b{display:block;font-size:30px;font-weight:900;background:linear-gradient(90deg,#fff,#9fb6ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-stats .s span{font-size:13.5px;color:var(--faint)}
+
+/* ---------- WHY / FLYWHEEL ---------- */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.deadend,.flyw{border-radius:var(--card-r);padding:26px;border:1px solid var(--line)}
+.deadend{background:linear-gradient(180deg,rgba(255,122,138,.08),rgba(255,122,138,.02))}
+.deadend h3{color:var(--red);font-size:18px;margin-bottom:14px}
+.flyw{background:linear-gradient(180deg,rgba(54,214,195,.08),rgba(54,214,195,.02))}
+.flyw h3{color:var(--accent);font-size:18px;margin-bottom:14px}
+.chain{display:flex;flex-direction:column;gap:8px}
+.chain .step{display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--text)}
+.chain .step i{width:7px;height:7px;border-radius:50%;flex:none}
+.deadend .step i{background:var(--red)}
+.flyw .step i{background:var(--accent)}
+.chain .arr{color:var(--faint);font-size:12px;padding-left:2px}
+
+/* ---------- TWO LAYER ---------- */
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.layer{border-radius:var(--card-r);padding:26px;background:var(--panel);border:1px solid var(--line)}
+.layer .lh{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.layer .lh .ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:20px}
+.layer.p .ico{background:rgba(138,108,255,.16)}
+.layer.t .ico{background:rgba(108,140,255,.16)}
+.layer h3{font-size:19px}
+.layer .who{font-size:13px;color:var(--faint)}
+.layer p{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+.feenote{margin-top:24px;padding:16px 20px;border-radius:12px;background:rgba(255,207,107,.07);border:1px solid rgba(255,207,107,.25);font-size:14.5px;color:#f0e2bd}
+.feenote b{color:var(--gold)}
+
+/* ---------- MODULE MAP ---------- */
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:30px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(335px,1fr));gap:18px}
+.gcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--card-r);padding:0;overflow:hidden;transition:.2s;display:flex;flex-direction:column}
+.gcard:hover{border-color:var(--brand);transform:translateY(-3px);box-shadow:var(--shadow)}
+.gcard .gh{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.gcard .gl{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff;flex:none}
+.gcard .gh h3{font-size:16px}
+.gcard .gh .en{font-size:11.5px;color:var(--faint);font-weight:600;letter-spacing:.05em}
+.mods{list-style:none;margin:0;padding:8px 8px 12px;display:flex;flex-direction:column}
+.mods li{padding:9px 12px;border-radius:9px;transition:.15s}
+.mods li:hover{background:rgba(255,255,255,.04)}
+.mods .mn{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mods .mid{font-size:11px;font-weight:800;color:var(--faint);font-family:ui-monospace,monospace}
+.mods .mt{font-weight:600;font-size:14.5px}
+.mods .md{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;padding-left:0}
+
+/* ---------- AI LAYERS ---------- */
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.ai-card{background:linear-gradient(180deg,var(--panel),var(--ink));border:1px solid var(--line);border-radius:var(--card-r);padding:24px;position:relative;overflow:hidden}
+.ai-card::before{content:"";position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(54,214,195,.16),transparent 70%)}
+.ai-card .lyr{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent)}
+.ai-card h3{font-size:18px;margin:6px 0 4px}
+.ai-card .role{font-size:12.5px;color:var(--gold);font-weight:700;margin-bottom:12px}
+.ai-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.ai-card li{font-size:13.5px;color:var(--muted);padding-left:18px;position:relative}
+.ai-card li::before{content:"▸";position:absolute;left:0;color:var(--accent)}
+.ai-card li b{color:var(--text);font-weight:600}
+
+/* ---------- TIMELINE ---------- */
+.timeline{position:relative;padding-left:8px}
+.tl-row{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:0 0 8px}
+.tl-ph{position:relative}
+.tl-ph .ball{position:absolute;left:-9px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 5px rgba(108,140,255,.18)}
+.tl-ph .pn{font-weight:900;font-size:15px;padding-left:22px}
+.tl-ph .pt{font-size:12.5px;color:var(--faint);padding-left:22px}
+.tl-body{border-left:2px solid var(--line);margin-left:-15px;padding:0 0 30px 36px;position:relative}
+.tl-body h4{font-size:16.5px;margin-bottom:6px}
+.tl-body p{color:var(--muted);font-size:14px;margin:0}
+.tl-row:last-child .tl-body{border-color:transparent}
+.tl-body .goal{display:inline-block;font-size:12px;color:var(--accent);font-weight:700;margin-top:8px}
+
+/* ---------- BIZ TYPES ---------- */
+.biz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:30px}
+.biz{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+.biz .be{font-size:30px}
+.biz h4{margin:8px 0 4px;font-size:17px}
+.biz .law{font-size:12px;color:var(--faint)}
+.biz .sell{font-size:13px;color:var(--accent);margin-top:8px;font-weight:600}
+.axes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.axis{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13.5px;color:var(--muted)}
+.axis b{color:var(--text)}
+
+/* ---------- DIFF ---------- */
+.diff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.diff{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative}
+.diff .num{font-size:13px;font-weight:900;color:var(--brand);font-family:ui-monospace,monospace}
+.diff h4{font-size:16.5px;margin:8px 0}
+.diff p{font-size:13.5px;color:var(--muted);margin:0}
+.moat{display:inline-block;margin-top:10px;font-size:11px;font-weight:800;color:var(--gold);background:rgba(255,207,107,.12);padding:2px 10px;border-radius:999px}
+
+/* ---------- CHECKLIST ---------- */
+#check{background:linear-gradient(180deg,#0d1024,#10142e)}
+.ck-toolbar{position:sticky;top:62px;z-index:30;background:rgba(13,16,36,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ck-counts{display:flex;gap:10px;flex-wrap:wrap}
+.ck-pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.ck-pill b{font-size:15px}
+.ck-pill.need b{color:var(--green)} .ck-pill.maybe b{color:var(--gold)} .ck-pill.no b{color:var(--faint)} .ck-pill.left b{color:var(--brand)}
+.ck-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.btn-sm{font-size:13px;padding:9px 15px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer;font-weight:600;transition:.15s}
+.btn-sm:hover{background:rgba(255,255,255,.12)}
+.btn-sm.accent{background:linear-gradient(135deg,var(--brand),var(--brand2));border:0;color:#fff}
+.ck-hint{font-size:14px;color:var(--muted);margin-bottom:24px}
+.ck-group{margin-bottom:26px;border:1px solid var(--line);border-radius:var(--card-r);overflow:hidden;background:var(--panel)}
+.ck-gh{display:flex;align-items:center;gap:12px;padding:15px 18px;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent);cursor:pointer;user-select:none}
+.ck-gh .gl{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:900;color:#fff;flex:none;font-size:14px}
+.ck-gh h3{font-size:16px;flex:1}
+.ck-gh .gcount{font-size:12.5px;color:var(--faint)}
+.ck-gh .chev{transition:.2s;color:var(--faint)}
+.ck-group.collapsed .chev{transform:rotate(-90deg)}
+.ck-group.collapsed .ck-items{display:none}
+.ck-items{padding:6px 14px 14px}
+.ck-item{display:flex;align-items:flex-start;gap:14px;padding:12px 8px;border-bottom:1px solid rgba(255,255,255,.05)}
+.ck-item:last-child{border-bottom:0}
+.ck-item .info{flex:1;min-width:0}
+.ck-item .it{font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ck-item .idsc{font-size:12.5px;color:var(--muted);margin-top:3px}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex:none}
+.seg button{border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;padding:7px 12px;cursor:pointer;transition:.12s;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{background:rgba(255,255,255,.05)}
+.seg button.on.need{background:var(--green);color:#06281b}
+.seg button.on.maybe{background:var(--gold);color:#3a2c00}
+.seg button.on.no{background:rgba(255,255,255,.14);color:#fff}
+.ck-item[data-state="need"]{background:rgba(95,224,166,.05)}
+.ck-item[data-state="no"]{opacity:.6}
+
+/* summary modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(5,7,18,.7);backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;width:min(720px,100%);max-height:86vh;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.modal-box .mhd{display:flex;align-items:center;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.modal-box .mhd h3{font-size:18px;flex:1}
+.modal-box .mbd{padding:20px 22px;overflow:auto}
+.modal-box textarea{width:100%;min-height:340px;background:var(--ink);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.7;font-family:ui-monospace,"SFMono-Regular",monospace;resize:vertical}
+.modal-box .mft{display:flex;gap:10px;padding:16px 22px;border-top:1px solid var(--line);justify-content:flex-end}
+.xbtn{background:transparent;border:0;color:var(--faint);font-size:22px;cursor:pointer}
+
+footer{padding:50px 0 70px;border-top:1px solid rgba(255,255,255,.06);color:var(--faint);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media(max-width:820px){
+  .why-grid,.layers{grid-template-columns:1fr}
+  .tl-row{grid-template-columns:84px 1fr;gap:14px}
+  .navlinks{display:none}
+  .sec{padding:60px 0}
+  .ck-toolbar{top:0}
+}
+@media print{
+  nav,.hero-cta,.ck-toolbar .ck-actions,.btn{display:none}
+  body{background:#fff;color:#000}
+}
+/* ---------- PASSWORD GATE ---------- */
+#gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(circle at 30% 20%,rgba(108,140,255,.18),transparent 55%),radial-gradient(circle at 80% 80%,rgba(54,214,195,.14),transparent 55%),#0c0f22}
+#gate.hide{display:none}
+.gate-box{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:34px 30px;box-shadow:var(--shadow);text-align:center}
+.gate-box .glogo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:21px;margin-bottom:6px}
+.gate-box .glogo .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));box-shadow:0 0 16px var(--brand)}
+.gate-box p{color:var(--muted);font-size:14px;margin:6px 0 22px}
+.gate-box input{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:18px;color:var(--text);text-align:center;letter-spacing:.3em;outline:none;transition:.15s}
+.gate-box input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(108,140,255,.2)}
+.gate-box input.err{border-color:var(--red);animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.gate-box button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;font-weight:700;font-size:15px;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.gate-box button:hover{filter:brightness(1.1)}
+.gate-box .gerr{color:var(--red);font-size:13px;height:18px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<!-- PASSWORD GATE -->
+<div id="gate">
+  <div class="gate-box">
+    <div class="glogo"><span class="dot"></span>tutor.bot</div>
+    <p>本頁為內部溝通資料，請輸入通行密碼</p>
+    <input id="gate-pw" type="password" inputmode="numeric" autocomplete="off" placeholder="• • •" maxlength="20" />
+    <button id="gate-btn">進入</button>
+    <div class="gerr" id="gate-err"></div>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="dot"></span><b>tutor.bot</b></a>
+    <div class="navlinks">
+      <a href="#why">為什麼</a>
+      <a href="#map">系統地圖</a>
+      <a href="#ai">AI 能力</a>
+      <a href="#phases">導入時程</a>
+      <a href="#biz">業態</a>
+      <a href="#check" class="cta">功能確認清單</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">補習班 · 安親班 · 課輔班 · 才藝班</span>
+    <h1>會自動<span class="hl">吃進學習資料</span>的<br/>補教營運系統</h1>
+    <p class="lead">不只是排課收費的記帳工具。tutor.bot 用「輸入端 AI」消除考卷與成績的輸入摩擦，讓資料自動累積，再轉成家長看得懂的 LINE 回饋與老闆看得懂的經營洞察。</p>
+    <div class="oneliner">
+      一句話定位：<b>用輸入端 AI 破除老牌 ERP 的資料死穴</b>，把考卷／成績／錯題變成 LINE 家長回饋、知識點掌握度與後續經營智能。
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#check">▸ 打開功能確認清單</a>
+      <a class="btn btn-ghost" href="#map">瀏覽完整系統地圖</a>
+    </div>
+    <div class="hero-stats">
+      <div class="s"><b id="stat-mods">—</b><span>個功能模組</span></div>
+      <div class="s"><b>6 層</b><span>AI 能力堆疊</span></div>
+      <div class="s"><b>4 業態</b><span>補習／安親／課輔／才藝</span></div>
+      <div class="s"><b>2 層</b><span>平台 × 租戶架構</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- WHY -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">核心論點</span>
+      <h2>為什麼傳統補教 ERP 會淪為「記帳工具」</h2>
+      <p>死穴在於資料進不來。老師嫌麻煩不錄成績，系統就沒有學習資料，沒資料就無法分析。tutor.bot 從「輸入端」下手，啟動資料飛輪。</p>
+    </div>
+    <div class="why-grid">
+      <div class="deadend">
+        <h3>✕ 傳統 ERP 的死穴</h3>
+        <div class="chain">
+          <div class="step"><i></i>老師嫌麻煩，不錄成績</div>
+          <div class="arr">↓</div>
+          <div class="step"><i></i>系統沒有學習資料</div>
+          <div class="arr">↓</div>
+          <div class="step"><i></i>無法做任何分析</div>
+          <div class="arr">↓</div>
+          <div class="step"><i></i>系統淪為純記帳工具</div>
+        </div>
+      </div>
+      <div class="flyw">
+        <h3>✓ tutor.bot 的資料飛輪</h3>
+        <div class="chain">
+          <div class="step"><i></i>輸入端 AI（拍照／語音／對話免人工）</div>
+          <div class="arr">↓</div>
+          <div class="step"><i></i>結構化資料累積（成績／出勤／知識點）</div>
+          <div class="arr">↓</div>
+          <div class="step"><i></i>學習智能 + 經營智能</div>
+          <div class="arr">↓</div>
+          <div class="step"><i></i>更好成效 & 更高留存 → 更多使用 ↺</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TWO LAYER -->
+<section class="sec" id="arch" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">系統架構前提</span>
+      <h2>兩層架構：平台層 × 租戶層</h2>
+      <p>多租戶 SaaS 必須區分兩層。對補習班老闆來說，重點是「租戶層」——你每天營運會用到的全部模組。</p>
+    </div>
+    <div class="layers">
+      <div class="layer p">
+        <div class="lh"><div class="ico">🛰️</div><div><h3>平台層</h3><div class="who">由我們（SaaS 營運方）負責</div></div></div>
+        <p>開通租戶、平台訂閱收費、跨租戶維運、資料隔離與資安備援。補習班不需要操心，但它保障你的資料安全與系統穩定。</p>
+      </div>
+      <div class="layer t">
+        <div class="lh"><div class="ico">🏫</div><div><h3>租戶層</h3><div class="who">每間補習班自己的日常營運</div></div></div>
+        <p>教務、財務、招生、成績、親師溝通、報表——這份清單的主角。每間補習班的資料完全隔離，可依業態與需求自由開關模組。</p>
+      </div>
+    </div>
+    <div class="feenote">⚠️ 兩種「收費」不要混淆：<b>平台訂閱費</b>＝補習班付給我們；<b>學費收費</b>＝家長付給補習班。系統同時管理這兩件事，但帳務完全分離。</div>
+  </div>
+</section>
+
+<!-- MODULE MAP -->
+<section class="sec" id="map">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">完整系統地圖</span>
+      <h2>從主檔到 BI，一套系統的全景</h2>
+      <p>最終目標是完整補教／安親／才藝營運系統。以下是全部功能模組分組；標記代表 AI 強化、安親專屬、或第一階段優先。</p>
+    </div>
+    <div class="legend">
+      <span><span class="tag core">第一階段</span> 薄行政核心，最先上線</span>
+      <span><span class="tag ai">AI</span> AI 強化／差異化</span>
+      <span><span class="tag an">安親</span> 安親／課後照顧專屬</span>
+    </div>
+    <div class="map-grid" id="map-grid"></div>
+  </div>
+</section>
+
+<!-- AI LAYERS -->
+<section class="sec" id="ai" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">AI 應用層全景</span>
+      <h2>AI 六層能力堆疊</h2>
+      <p>AI 不是加一個聊天機器人。第一價值是「破輸入摩擦」，第二價值才是「資料變智能」。從輸入端一路到數位員工，六層環環相扣。</p>
+    </div>
+    <div class="ai-grid" id="ai-grid"></div>
+  </div>
+</section>
+
+<!-- PHASES -->
+<section class="sec" id="phases">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">導入時程</span>
+      <h2>目標完整，但 MVP 要薄</h2>
+      <p>不從完整 ERP 開始。先讓「考卷 → 成績 → 錯題 → 知識點 → LINE 回饋」跑通，再逐步補齊完整行政與多業態。</p>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- BIZ TYPES -->
+<section class="sec" id="biz" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">多業態支援</span>
+      <h2>一套系統，吃下四種業態</h2>
+      <p>透過「業態模板 + 模組開關 + 抽象資料模型」，沿著收費／出勤／餐點／成績四軸自由伸縮。</p>
+    </div>
+    <div class="biz-grid" id="biz-grid"></div>
+    <div class="axes">
+      <div class="axis"><b>收費</b>　期繳／月繳／堂收／儲值扣款</div>
+      <div class="axis"><b>出勤</b>　上課點名／到離班雙簽＋接送授權</div>
+      <div class="axis"><b>餐點</b>　訂餐排程／刷餐／請假退餐</div>
+      <div class="axis"><b>成績</b>　考試排名／學習分析／成果發表</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFF -->
+<section class="sec" id="diff">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">差異化定位</span>
+      <h2>不只「有 AI」，而是可驗證的學習資料閉環</h2>
+      <p>市場已有 AI 補教管理競品，所以差異化必須做深：不是口號，而是資料閉環深度、知識點結構化與家長感知價值。</p>
+    </div>
+    <div class="diff-grid" id="diff-grid"></div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="sec" id="check">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">給補習班的功能確認清單</span>
+      <h2>這些功能，能滿足你的補習班嗎？</h2>
+      <p>逐項勾選「必要 / 可有可無 / 用不到」，最後產生一份溝通摘要，方便和補習班老闆對齊需求。選擇會自動存在這台裝置上。</p>
+    </div>
+    <div class="ck-toolbar">
+      <div class="ck-counts">
+        <span class="ck-pill need">✓ 必要 <b id="c-need">0</b></span>
+        <span class="ck-pill maybe">~ 可有可無 <b id="c-maybe">0</b></span>
+        <span class="ck-pill no">✕ 用不到 <b id="c-no">0</b></span>
+        <span class="ck-pill left">待勾選 <b id="c-left">0</b></span>
+      </div>
+      <div class="ck-actions">
+        <button class="btn-sm" onclick="markAllNeed()">全選必要</button>
+        <button class="btn-sm" onclick="resetAll()">清除</button>
+        <button class="btn-sm accent" onclick="openSummary()">產生溝通摘要</button>
+      </div>
+    </div>
+    <p class="ck-hint">提示：點一下分組標題可收合。建議和老闆討論時，先快速掃過一遍把明顯「用不到」的關掉，再聚焦剩下的核心模組。</p>
+    <div id="check-list"></div>
+  </div>
+</section>
+
+<!-- SUMMARY MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="mhd"><h3>溝通摘要</h3><button class="xbtn" onclick="closeSummary()">×</button></div>
+    <div class="mbd"><textarea id="summary-text" readonly></textarea></div>
+    <div class="mft">
+      <button class="btn-sm" onclick="closeSummary()">關閉</button>
+      <button class="btn-sm accent" id="copy-btn" onclick="copySummary()">複製到剪貼簿</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>tutor.bot</b> — 會自動吃進學習資料的補教營運系統<br/><span style="color:var(--faint)">補習班 · 安親班 · 課後輔導 · 才藝班　多租戶 SaaS</span></div>
+    <div style="text-align:right">本頁為內部溝通與需求確認用途<br/>資料來源：tutor.bot 系統模組地圖 / AI 應用層全景</div>
+  </div>
+</footer>
+
+<script>
+/* ============ 通行密碼閘門 ============ */
+(function(){
+  var PW="555", KEY="tutorbot_gate_ok";
+  var gate=document.getElementById("gate"), pw=document.getElementById("gate-pw"),
+      btn=document.getElementById("gate-btn"), err=document.getElementById("gate-err");
+  if(sessionStorage.getItem(KEY)==="1"){ gate.classList.add("hide"); }
+  else { document.body.style.overflow="hidden"; setTimeout(function(){pw.focus();},120); }
+  function tryUnlock(){
+    if(pw.value===PW){
+      sessionStorage.setItem(KEY,"1");
+      gate.classList.add("hide");
+      document.body.style.overflow="";
+    } else {
+      err.textContent="密碼錯誤，請再試一次";
+      pw.classList.add("err"); pw.value=""; pw.focus();
+      setTimeout(function(){pw.classList.remove("err");},400);
+    }
+  }
+  btn.addEventListener("click",tryUnlock);
+  pw.addEventListener("keydown",function(e){ if(e.key==="Enter") tryUnlock(); });
+})();
+
+/* ============ 單一資料來源：系統全景 ============ */
+const COLORS={A:"#8a6cff",B:"#6c8cff",C:"#36d6c3",D:"#5fe0a6",E:"#ffcf6b",F:"#ff8fb1",G:"#ff9f6b",H:"#7cc4ff",I:"#b48cff",J:"#6be0c0",K:"#ffd27c",L:"#9aa3c7"};
+// tags: core(第一階段) / ai / an(安親)
+const SYSTEM=[
+ {g:"A",name:"平台層",en:"Platform · SaaS 營運方",tenant:false,mods:[
+   {id:"A1",t:"租戶管理",d:"補習班註冊開通、專屬子網域、資料隔離、停用移轉、試用期"},
+   {id:"A2",t:"平台訂閱計費",d:"方案訂閱、模組加購、AI 用量計費、對租戶開立發票"},
+   {id:"A3",t:"平台管理後台",d:"客戶總覽、模組授權開關、客服工單、公告推送"},
+   {id:"A4",t:"平台維運",d:"監控告警、自動備份、異地備援、版本發布、稽核"},
+   {id:"A5",t:"身分與帳號",d:"跨租戶帳號、SSO、LINE 登入綁定、密碼/MFA"},
+ ]},
+ {g:"B",name:"身分權限與稽核",en:"Identity · Audit",tenant:true,mods:[
+   {id:"B1",t:"角色權限 RBAC",d:"分校 × 班級 × 功能 三維權限；員工/老師/家長/學生分層",tags:["core"]},
+   {id:"B2",t:"稽核日誌",d:"關鍵操作留痕（誰、何時、改了什麼）、勞檢/個資舉證",tags:["core"]},
+   {id:"B3",t:"操作層（內部 API）",d:"全系統操作收斂成一組 API；人類 UI 與未來 Agent 共用",tags:["core","ai"]},
+ ]},
+ {g:"C",name:"核心主檔",en:"Master Data",tenant:true,mods:[
+   {id:"C1",t:"機構／分校",d:"補習班基本資料、分校、立案資訊、營業設定"},
+   {id:"C2",t:"教職員",d:"老師/行政檔案、到離職、可授課科目、權限指派",tags:["core"]},
+   {id:"C3",t:"學生",d:"學生檔案、就讀學校/年級、緊急聯絡、在籍狀態",tags:["core"]},
+   {id:"C4",t:"家長／聯絡人",d:"家長檔案、親子綁定、聯絡偏好、多位監護人",tags:["core"]},
+   {id:"C5",t:"課程目錄",d:"科目、課程定義（名稱/時長/價格）、年級級別分類",tags:["core"]},
+   {id:"C6",t:"班級／班別",d:"開班、梯次、班級制 vs 一對一、名額容量",tags:["core"]},
+   {id:"C7",t:"教室／資源",d:"教室、座位、設備、場地衝突管理"},
+ ]},
+ {g:"D",name:"教務管理",en:"Academic",tenant:true,mods:[
+   {id:"D1",t:"排課／課表",d:"班級制+個別制排課、衝突檢查、週期課程、月週檢視"},
+   {id:"D2",t:"報名註冊",d:"入班、轉班、插班、名額控管、候補"},
+   {id:"D3",t:"出勤點名",d:"簽到簽退、QRcode/嗶卡/人臉多種方式、出勤狀態"},
+   {id:"D4",t:"請假管理",d:"學生/老師請假、假別、補課連動"},
+   {id:"D5",t:"補課管理",d:"缺課追蹤、補課排程與狀態追蹤（最常見痛點）"},
+   {id:"D6",t:"調課／代課",d:"臨時異動、代課指派、課表同步通知、避免薪資糾紛"},
+   {id:"D7",t:"教學日誌／進度",d:"每堂課章節內容紀錄、課程進度追蹤"},
+ ]},
+ {g:"E",name:"財務（收學費）",en:"Finance",tenant:true,mods:[
+   {id:"E1",t:"學費方案",d:"期繳/月繳/堂收/分期、優惠折扣、教材費"},
+   {id:"E2",t:"繳費單",d:"自動產生繳費單、批次開單、繳費提醒"},
+   {id:"E3",t:"收費收款",d:"現金/轉帳/刷卡/超商、臨櫃 POS 結帳、收據"},
+   {id:"E4",t:"金流串接",d:"綠界/藍新/超商代收/虛擬 ATM、可自訂手續費"},
+   {id:"E5",t:"電子發票",d:"財政部電子發票、應稅免稅、載具/捐贈/中獎"},
+   {id:"E6",t:"欠費催收",d:"應收帳款 AR、欠費名單、自動催費通知"},
+   {id:"E7",t:"退費",d:"依主管機關退費標準、退費單"},
+   {id:"E8",t:"收費日報／對帳",d:"每日收款對帳、金流入帳核對（主任最耗時）"},
+   {id:"E9",t:"薪資／鐘點",d:"老師鐘點費、員工薪資、發薪、扣款"},
+   {id:"E10",t:"會計／總帳",d:"會計科目、收支總帳、傳票"},
+   {id:"E11",t:"儲值錢包／扣款",d:"預收儲值、消費扣款、餘額查詢、低餘額催繳",tags:["an"]},
+ ]},
+ {g:"F",name:"成績與學習",en:"Grades & Learning",tenant:true,mods:[
+   {id:"F1",t:"考試／測驗",d:"考試管理、考程、試卷題庫",tags:["core"]},
+   {id:"F2",t:"成績管理",d:"成績錄入、排名、班級/個人成績單、進步追蹤",tags:["core","ai"]},
+   {id:"F3",t:"作業管理",d:"派作業、繳交、批改紀錄",tags:["core"]},
+   {id:"F4",t:"學習歷程",d:"學生學習檔案、歷次成績/出勤彙整",tags:["core"]},
+   {id:"F5",t:"學習分析",d:"強弱項、落點、學習建議（AI 切入點）",tags:["ai"]},
+ ]},
+ {g:"G",name:"招生與行銷 CRM",en:"CRM",tenant:true,mods:[
+   {id:"G1",t:"潛在名單",d:"名單來源、leads、跟進狀態、招生漏斗"},
+   {id:"G2",t:"試聽／體驗",d:"體驗課預約、轉正報名"},
+   {id:"G3",t:"電訪／跟進",d:"電訪系統、跟進任務、回訪排程"},
+   {id:"G4",t:"轉介推薦",d:"推薦人/被推薦人、推薦獎金發放"},
+   {id:"G5",t:"行銷活動",d:"分眾發送（LINE/SMS/Email）、抽獎集點、招生檔期"},
+   {id:"G6",t:"離校再行銷",d:"離籍學生二次行銷、喚回"},
+ ]},
+ {g:"H",name:"親師溝通",en:"Communication",tenant:true,mods:[
+   {id:"H1",t:"公告通知",d:"班級/全校公告、重要日程（模擬考/假期）"},
+   {id:"H2",t:"電子聯絡簿",d:"教學紀錄、師生評分、家長回評、夾帶作業照片"},
+   {id:"H3",t:"平安到班",d:"簽到後自動通知家長、省電話人力"},
+   {id:"H4",t:"訊息中心",d:"站內訊息、推播、已讀回條"},
+   {id:"H5",t:"多通道整合",d:"LINE 官方帳號／SMS／Email／App push 統一發送",tags:["core"]},
+   {id:"H6",t:"接送通知／廣播",d:"家長出發通知、現場接送廣播",tags:["an"]},
+ ]},
+ {g:"I",name:"前端入口",en:"Portals & Apps",tenant:true,mods:[
+   {id:"I1",t:"管理後台",d:"主任/行政日常操作主控台"},
+   {id:"I2",t:"主管儀表板",d:"老闆視角：營收/招生/出勤即時數據、CEO 每日報"},
+   {id:"I3",t:"老師端",d:"課表、點名、聯絡簿、鐘點查詢"},
+   {id:"I4",t:"家長端",d:"家長 App/網頁：課表、繳費、通知、成績、請假"},
+   {id:"I5",t:"學生端",d:"課表、作業、成績、補課"},
+   {id:"I6",t:"形象官網／報名頁",d:"招生官網、線上報名、課程展示、SEO"},
+ ]},
+ {g:"J",name:"營運周邊",en:"Operations",tenant:true,mods:[
+   {id:"J1",t:"交通車／接送",d:"路線、上下車點名、接送安排"},
+   {id:"J2",t:"進銷存",d:"教材商品、廠商、銷退貨、物品租借歸還、圖書"},
+   {id:"J3",t:"合約／契約",d:"服務契約、勞動合約、切結書、線上簽名、範本"},
+   {id:"J4",t:"證書",d:"自訂底圖、批次生成發放"},
+   {id:"J5",t:"硬體整合",d:"嗶卡機、人臉機、條碼機、RFID"},
+   {id:"J6",t:"文件／檔案",d:"檔案儲存、表單範本、Excel 批次匯入匯出"},
+   {id:"J7",t:"餐點／便當",d:"餐飲業者菜單、訂餐排程、每日統計、刷餐、請假退餐",tags:["an"]},
+   {id:"J8",t:"到離班／接送授權",d:"到離班雙向簽到、接送授權人名單、未到班警示",tags:["an"]},
+ ]},
+ {g:"K",name:"報表與 BI",en:"Reports & BI",tenant:true,mods:[
+   {id:"K1",t:"營運儀表板",d:"學生數/課次/出勤/營收即時指標"},
+   {id:"K2",t:"財務報表",d:"收支、應收、營業稅、現金流"},
+   {id:"K3",t:"招生報表",d:"漏斗、轉換率、來源分析"},
+   {id:"K4",t:"教務報表",d:"出勤率、補課、班級概況"},
+   {id:"K5",t:"人事報表",d:"老師業績鐘點、出勤（勞檢保存 5 年）"},
+ ]},
+ {g:"L",name:"系統與整合",en:"System",tenant:true,mods:[
+   {id:"L1",t:"通知／排程引擎",d:"定時任務（繳費提醒/週報/缺課追蹤）、事件觸發"},
+   {id:"L2",t:"整合中心",d:"金流、電子發票、LINE API、SMS、第三方"},
+   {id:"L3",t:"開放 API",d:"對外 API、Webhook"},
+   {id:"L4",t:"資料匯入匯出",d:"Excel 大量匯入（導入舊資料）、匯出"},
+   {id:"L5",t:"設定與客製",d:"系統參數、白標、品牌、通知範本"},
+   {id:"L6",t:"法規遵循",d:"個資法、補習班管理規則、電子發票、勞基法"},
+ ]},
+];
+
+const AI_LAYERS=[
+ {n:"Layer 1",t:"輸入端 AI",role:"消滅資料輸入摩擦 · 飛輪起點 ⭐",items:[
+   {b:"考卷拍照辨識評分",d:"拍考卷 → OCR+作答辨識 → 每題對錯/分數入庫"},
+   {b:"成績單批次辨識",d:"拍整張月考總表 → 批次建檔"},
+   {b:"語音輸入",d:"老師口述成績 → 轉文字 → 結構化寫入"},
+   {b:"Agent 對話式輸入",d:"LINE 打「幫某生請假並通知家長」→ 系統執行"},
+ ]},
+ {n:"Layer 2",t:"學習端 AI",role:"教育核心價值 · 護城河",items:[
+   {b:"自動批改",d:"客觀題自動、主觀題依評分標準給分回饋"},
+   {b:"知識點掌握度建模",d:"BKT/DKT 從作答歷史推估各知識點掌握機率"},
+   {b:"錯題本 + 相似題推薦",d:"自動收集錯題、依知識點推練習"},
+   {b:"AI 學伴答疑",d:"學生拍題問 AI，蘇格拉底式引導"},
+ ]},
+ {n:"Layer 3",t:"教學端 AI",role:"賦能老師 · 數位助教",items:[
+   {b:"AI 出題／組卷",d:"依知識點/難度/題型自動出題"},
+   {b:"教材／講義生成",d:"生成講義、例題、解析"},
+   {b:"班級學情摘要",d:"自動生成「全班某單元普遍弱」摘要"},
+   {b:"個人化評語生成",d:"依數據生成聯絡簿評語草稿（老師審核）"},
+ ]},
+ {n:"Layer 4",t:"溝通端 AI",role:"親師溝通",items:[
+   {b:"學習週報／月報",d:"每生個人化報告自動發家長"},
+   {b:"親師訊息草擬",d:"把生硬通知擬成溫暖訊息"},
+   {b:"LINE 招生客服答疑",d:"自動回答課程/費用/時段（RAG）"},
+   {b:"多語翻譯",d:"新住民家長母語通知"},
+ ]},
+ {n:"Layer 5",t:"營運端 AI",role:"賦能老闆 · 老闆買單點",items:[
+   {b:"學生流失預警 ⭐",d:"出勤下滑/成績退步/繳費延遲 → 提前介入"},
+   {b:"欠費／呆帳預測",d:"預測誰會拖欠，提前處理"},
+   {b:"自然語言問數據",d:"老闆問「哪個班最賺」→ 查表回答"},
+   {b:"經營洞察／異常偵測",d:"帳務、出勤、營收異常自動偵測"},
+ ]},
+ {n:"Layer 6",t:"Agent 自動化",role:"數位員工 · 不需即時的金礦",items:[
+   {b:"定時 AI 任務 ⭐",d:"排程跑週報、催繳、缺課追蹤、招生跟進"},
+   {b:"事件觸發工作流",d:"缺課 3 次 → AI 評估 → 關懷訊息 → 老師確認"},
+   {b:"Agent 雙軌操作",d:"自然語言操作全系統，與人類共用操作層"},
+   {b:"智能待辦生成",d:"每早幫主任列今日待辦"},
+ ]},
+];
+
+const PHASES=[
+ {p:"Phase 0",t:"技術骨架",goal:"讓資料可沉澱",d:"多租戶、權限 RBAC、稽核、學生/家長/老師/班級/考試主檔、檔案上傳、LINE 綁定、操作層 API。"},
+ {p:"Phase 1",t:"AI 考卷／成績輸入 MVP",goal:"驗證省時 ≥ 50%",d:"PDF/圖片上傳、OCR 題目拆解、作答辨識、老師覆核、成績/錯題入庫。先限國中數學或英文、常見題型。"},
+ {p:"Phase 2",t:"LINE 家長回饋",goal:"驗證家長感知",d:"用已入庫的成績/錯題產生成績通知、週報、弱點摘要、補強建議，老師審核後發送。"},
+ {p:"Phase 3",t:"知識點脊椎",goal:"建護城河",d:"先做國中數學，對齊 108 課綱與康軒/翰林/南一章節，建立弱點雷達與錯題本。"},
+ {p:"Phase 4",t:"行政核心補齊",goal:"提升留存",d:"出勤、請假/補課、基本收費/繳費單、欠費提醒、招生 CRM、教學日誌。"},
+ {p:"Phase 5",t:"AI 營運智能",goal:"老闆買單",d:"流失預警、欠費風險、班級/老師成效、每日主任待辦、自然語言問報表。"},
+ {p:"Phase 6",t:"多業態擴張",goal:"擴市場",d:"安親餐費/儲值錢包、接送授權、才藝材料費、交通車、規則引擎、自訂表單報表。"},
+];
+
+const BIZ=[
+ {e:"📚",t:"補習班",law:"補習及進修教育法",sell:"升學成效"},
+ {e:"🧒",t:"安親班",law:"兒童課後照顧服務辦法",sell:"安全照顧 + 作業完成"},
+ {e:"✏️",t:"課後輔導",law:"視性質適用",sell:"課業跟上"},
+ {e:"🎨",t:"才藝班",law:"補習／才藝",sell:"才藝成果"},
+];
+
+const DIFF=[
+ {n:"01",t:"學習資料輸入閉環",d:"拍照/PDF 考卷 → OCR 拆題 → 作答辨識 → 老師覆核 → 成績/錯題/知識點入庫。",moat:true},
+ {n:"02",t:"版本無關知識點脊椎",d:"康軒/翰林/南一章節對齊，不同學校不同版本學生共用同一套弱點分析。",moat:true},
+ {n:"03",t:"LINE 家長回饋閉環",d:"不只推播通知，而是把成績趨勢、錯題弱點、補強建議變成可審核的週報月報。"},
+ {n:"04",t:"雙軌操作層",d:"人類 UI 與 Agent 都操作同一套資料模型與內部 API；Agent 不是旁路聊天機器人。",moat:true},
+ {n:"05",t:"資料飛輪",d:"輸入越省力 → 結構化資料越多 → 分析越準 → 家長感知越強 → 越願意持續使用。",moat:true},
+];
+
+/* ============ 渲染 ============ */
+function tagHTML(tags){
+  if(!tags) return "";
+  const map={core:["core","第一階段"],ai:["ai","AI"],an:["an","安親"]};
+  return tags.map(x=>`<span class="tag ${map[x][0]}">${map[x][1]}</span>`).join("");
+}
+
+// system map
+const mg=document.getElementById("map-grid");
+SYSTEM.forEach(grp=>{
+  const c=COLORS[grp.g];
+  const lis=grp.mods.map(m=>`<li><div class="mn"><span class="mid">${m.id}</span><span class="mt">${m.t}</span>${tagHTML(m.tags)}</div><span class="md">${m.d}</span></li>`).join("");
+  mg.insertAdjacentHTML("beforeend",
+    `<div class="gcard"><div class="gh"><div class="gl" style="background:${c}33;color:${c}">${grp.g}</div><div><h3>${grp.name}</h3><div class="en">${grp.en}</div></div></div><ul class="mods">${lis}</ul></div>`);
+});
+
+// stat
+document.getElementById("stat-mods").textContent=SYSTEM.reduce((n,g)=>n+g.mods.length,0);
+
+// ai layers
+const ag=document.getElementById("ai-grid");
+AI_LAYERS.forEach(L=>{
+  const items=L.items.map(i=>`<li><b>${i.b}</b>　${i.d}</li>`).join("");
+  ag.insertAdjacentHTML("beforeend",
+    `<div class="ai-card"><div class="lyr">${L.n}</div><h3>${L.t}</h3><div class="role">${L.role}</div><ul>${items}</ul></div>`);
+});
+
+// timeline
+const tl=document.getElementById("timeline");
+PHASES.forEach(p=>{
+  tl.insertAdjacentHTML("beforeend",
+    `<div class="tl-row"><div class="tl-ph"><div class="ball"></div><div class="pn">${p.p}</div><div class="pt">${p.t}</div></div><div class="tl-body"><h4>${p.t}</h4><p>${p.d}</p><span class="goal">🎯 ${p.goal}</span></div></div>`);
+});
+
+// biz
+const bg=document.getElementById("biz-grid");
+BIZ.forEach(b=>{
+  bg.insertAdjacentHTML("beforeend",
+    `<div class="biz"><div class="be">${b.e}</div><h4>${b.t}</h4><div class="law">${b.law}</div><div class="sell">核心賣點：${b.sell}</div></div>`);
+});
+
+// diff
+const dg=document.getElementById("diff-grid");
+DIFF.forEach(d=>{
+  dg.insertAdjacentHTML("beforeend",
+    `<div class="diff"><div class="num">${d.n}</div><h4>${d.t}</h4><p>${d.d}</p>${d.moat?'<span class="moat">護城河</span>':''}</div>`);
+});
+
+/* ============ 功能確認清單 ============ */
+const STORE_KEY="tutorbot_checklist_v1";
+let state=JSON.parse(localStorage.getItem(STORE_KEY)||"{}");
+const checkGroups=SYSTEM.filter(g=>g.tenant); // 只列租戶層（補習班會用到的）
+
+const cl=document.getElementById("check-list");
+checkGroups.forEach(grp=>{
+  const c=COLORS[grp.g];
+  const items=grp.mods.map(m=>{
+    const st=state[m.id]||"";
+    return `<div class="ck-item" data-id="${m.id}" data-state="${st}">
+      <div class="info"><div class="it">${m.t} ${tagHTML(m.tags)}</div><div class="idsc">${m.d}</div></div>
+      <div class="seg">
+        <button class="need ${st==='need'?'on':''}" onclick="setState('${m.id}','need')">必要</button>
+        <button class="maybe ${st==='maybe'?'on':''}" onclick="setState('${m.id}','maybe')">可有可無</button>
+        <button class="no ${st==='no'?'on':''}" onclick="setState('${m.id}','no')">用不到</button>
+      </div></div>`;
+  }).join("");
+  cl.insertAdjacentHTML("beforeend",
+    `<div class="ck-group" data-g="${grp.g}">
+       <div class="ck-gh" onclick="toggleGroup(this)">
+         <div class="gl" style="background:${c}33;color:${c}">${grp.g}</div>
+         <h3>${grp.name}</h3><span class="gcount" id="gc-${grp.g}"></span>
+         <span class="chev">▾</span>
+       </div>
+       <div class="ck-items">${items}</div>
+     </div>`);
+});
+
+function setState(id,val){
+  if(state[id]===val) delete state[id]; else state[id]=val;
+  localStorage.setItem(STORE_KEY,JSON.stringify(state));
+  const item=document.querySelector(`.ck-item[data-id="${id}"]`);
+  const st=state[id]||"";
+  item.dataset.state=st;
+  item.querySelectorAll(".seg button").forEach(b=>b.classList.remove("on"));
+  if(st) item.querySelector(`.seg button.${st}`).classList.add("on");
+  updateCounts();
+}
+function toggleGroup(el){el.parentElement.classList.toggle("collapsed");}
+function markAllNeed(){checkGroups.forEach(g=>g.mods.forEach(m=>state[m.id]="need"));save();}
+function resetAll(){if(!confirm("確定清除所有勾選？"))return;state={};save();}
+function save(){localStorage.setItem(STORE_KEY,JSON.stringify(state));renderStates();updateCounts();}
+function renderStates(){
+  document.querySelectorAll(".ck-item").forEach(item=>{
+    const st=state[item.dataset.id]||"";item.dataset.state=st;
+    item.querySelectorAll(".seg button").forEach(b=>b.classList.remove("on"));
+    if(st) item.querySelector(`.seg button.${st}`).classList.add("on");
+  });
+}
+function updateCounts(){
+  let need=0,maybe=0,no=0,total=0;
+  const per={};
+  checkGroups.forEach(g=>{per[g.g]={need:0,t:g.mods.length};g.mods.forEach(m=>{
+    total++;const s=state[m.id];
+    if(s==="need"){need++;per[g.g].need++;}else if(s==="maybe")maybe++;else if(s==="no")no++;
+  });});
+  document.getElementById("c-need").textContent=need;
+  document.getElementById("c-maybe").textContent=maybe;
+  document.getElementById("c-no").textContent=no;
+  document.getElementById("c-left").textContent=total-need-maybe-no;
+  checkGroups.forEach(g=>{const e=document.getElementById("gc-"+g.g);if(e)e.textContent=`必要 ${per[g.g].need}/${per[g.g].t}`;});
+}
+updateCounts();
+
+/* ====== 摘要 ====== */
+function openSummary(){
+  const need=[],maybe=[],no=[];
+  checkGroups.forEach(g=>g.mods.forEach(m=>{
+    const s=state[m.id];const line=`${m.id} ${m.t}`;
+    if(s==="need")need.push(line);else if(s==="maybe")maybe.push(line);else if(s==="no")no.push(line);
+  }));
+  const d=new Date();const date=`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;
+  let txt=`tutor.bot 功能需求確認摘要\n日期：${date}\n補習班：____________________\n`;
+  txt+=`\n────────────────────\n■ 必要功能（${need.length}）\n`;
+  txt+= need.length?need.map(x=>"  ✓ "+x).join("\n"):"  （尚未勾選）";
+  txt+=`\n\n■ 可有可無（${maybe.length}）\n`;
+  txt+= maybe.length?maybe.map(x=>"  ~ "+x).join("\n"):"  （無）";
+  txt+=`\n\n■ 用不到（${no.length}）\n`;
+  txt+= no.length?no.map(x=>"  ✕ "+x).join("\n"):"  （無）";
+  txt+=`\n\n────────────────────\n備註／特殊需求：\n  \n  \n`;
+  document.getElementById("summary-text").value=txt;
+  document.getElementById("modal").classList.add("open");
+}
+function closeSummary(){document.getElementById("modal").classList.remove("open");}
+function copySummary(){
+  const ta=document.getElementById("summary-text");ta.select();
+  navigator.clipboard.writeText(ta.value).then(()=>{
+    const b=document.getElementById("copy-btn");b.textContent="已複製 ✓";setTimeout(()=>b.textContent="複製到剪貼簿",1600);
+  }).catch(()=>{document.execCommand("copy");});
+}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeSummary();});
+</script>
+</body>
+</html>
